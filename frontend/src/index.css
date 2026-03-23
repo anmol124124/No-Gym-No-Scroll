@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-sans;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+    background-color: #07070f;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+
+  #root {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh;
+  }
+
+  input, textarea, select { @apply bg-transparent; }
+}
+
+/* ─── THEME VARIABLES ────────────────────────────────────────────────────────*/
+.mobile-shell {
+  --c-bg:          #0f0f1a;
+  --c-surface:     #1a1a2e;
+  --c-surface-alt: #13131f;
+  --c-surface-2:   rgba(255,255,255,0.04);
+  --c-text:        #ffffff;
+  --c-text-2:      rgba(255,255,255,0.6);
+  --c-text-3:      rgba(255,255,255,0.4);
+  --c-text-4:      rgba(255,255,255,0.2);
+  --c-border:      rgba(255,255,255,0.07);
+  --c-border-2:    rgba(255,255,255,0.12);
+  --c-nav-bg:      rgba(18,18,38,0.97);
+  --c-input-bg:    rgba(255,255,255,0.05);
+  --c-input-bd:    rgba(255,255,255,0.1);
+}
+
+.mobile-shell.theme-light {
+  --c-bg:          #f0f4ff;
+  --c-surface:     #ffffff;
+  --c-surface-alt: #e8eeff;
+  --c-surface-2:   rgba(99,102,241,0.06);
+  --c-text:        #0f172a;
+  --c-text-2:      rgba(15,23,42,0.6);
+  --c-text-3:      rgba(15,23,42,0.45);
+  --c-text-4:      rgba(15,23,42,0.2);
+  --c-border:      rgba(15,23,42,0.08);
+  --c-border-2:    rgba(15,23,42,0.14);
+  --c-nav-bg:      rgba(255,255,255,0.97);
+  --c-input-bg:    rgba(15,23,42,0.05);
+  --c-input-bd:    rgba(15,23,42,0.14);
+}
+
+/* ─── COMPONENT LAYER ────────────────────────────────────────────────────────*/
+@layer components {
+  .card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15), 0 1px 2px rgba(0,0,0,0.1);
+    @apply rounded-2xl p-5;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .btn-primary {
+    @apply w-full font-semibold py-3.5 px-6 rounded-2xl transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+  }
+
+  .btn-secondary {
+    background: var(--c-surface-2);
+    color: var(--c-text);
+    border: 1px solid var(--c-border);
+    @apply w-full font-semibold py-3.5 px-6 rounded-2xl transition-all duration-150 active:scale-95;
+  }
+
+  .input-field {
+    width: 100%;
+    background: var(--c-input-bg);
+    border: 1px solid var(--c-input-bd);
+    color: var(--c-text);
+    @apply rounded-xl px-4 py-3.5 transition-colors;
+  }
+  .input-field::placeholder { color: var(--c-text-3); }
+  .input-field:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+  }
+
+  .streak-flame {
+    filter: drop-shadow(0 0 12px rgba(251,146,60,0.7));
+  }
+
+  .glow-indigo {
+    box-shadow: 0 0 0 1px rgba(99,102,241,0.15), 0 4px 24px rgba(99,102,241,0.1), 0 1px 3px rgba(0,0,0,0.2);
+  }
+}
+
+/* ─── MOBILE SHELL ────────────────────────────────────────────────────────────*/
+.mobile-shell {
+  width: 100%;
+  max-width: 390px;
+  height: 100dvh;
+  background-color: var(--c-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: background-color 0.25s ease;
+  color: var(--c-text);
+}
+
+.mobile-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 500px) {
+  .mobile-shell {
+    height: min(844px, calc(100dvh - 32px));
+    border-radius: 44px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.08),
+      0 0 0 10px #111118,
+      0 0 0 11px rgba(255,255,255,0.04),
+      0 40px 100px rgba(0,0,0,0.9);
+  }
+}
+
+/* ─── LIGHT MODE — TEXT OVERRIDES ────────────────────────────────────────────*/
+/* Catch-all: any text-white variant not listed below falls back to full dark */
+.theme-light [class*="text-white"] { color: #0f172a !important; }
+/* Specific opacity overrides (these win via source-order over the catch-all) */
+.theme-light .text-white          { color: #0f172a !important; }
+.theme-light .text-white\/5       { color: rgba(15,23,42,0.05) !important; }
+.theme-light .text-white\/10      { color: rgba(15,23,42,0.1) !important; }
+.theme-light .text-white\/20      { color: rgba(15,23,42,0.2) !important; }
+.theme-light .text-white\/25      { color: rgba(15,23,42,0.25) !important; }
+.theme-light .text-white\/30      { color: rgba(15,23,42,0.3) !important; }
+.theme-light .text-white\/40      { color: rgba(15,23,42,0.4) !important; }
+.theme-light .text-white\/50      { color: rgba(15,23,42,0.5) !important; }
+.theme-light .text-white\/60      { color: rgba(15,23,42,0.6) !important; }
+.theme-light .text-white\/70      { color: rgba(15,23,42,0.7) !important; }
+.theme-light .text-white\/80      { color: rgba(15,23,42,0.8) !important; }
+.theme-light .text-white\/90      { color: rgba(15,23,42,0.9) !important; }
+
+/* ─── LIGHT MODE — BACKGROUND OVERRIDES ─────────────────────────────────────*/
+.theme-light .bg-\[\#0f0f1a\]     { background-color: #f0f4ff !important; }
+.theme-light .bg-\[\#1a1a2e\]     { background-color: #ffffff !important; }
+.theme-light .bg-\[\#13131f\]     { background-color: #eef2ff !important; }
+.theme-light .bg-\[\#1a1a2e\]\/95 { background-color: rgba(255,255,255,0.97) !important; }
+.theme-light .bg-white\/4         { background-color: rgba(15,23,42,0.04) !important; }
+.theme-light .bg-white\/5         { background-color: rgba(15,23,42,0.05) !important; }
+.theme-light .bg-white\/8         { background-color: rgba(15,23,42,0.08) !important; }
+.theme-light .bg-white\/10        { background-color: rgba(15,23,42,0.09) !important; }
+.theme-light .bg-white\/15        { background-color: rgba(15,23,42,0.12) !important; }
+
+/* ─── LIGHT MODE — LIGHT COLOR TEXT OVERRIDES ───────────────────────────────*/
+/* Pastel/light text colors are invisible on white — darken them */
+.theme-light .text-amber-300      { color: #92400e !important; }
+.theme-light .text-amber-300\/80  { color: rgba(146,64,14,0.85) !important; }
+.theme-light .text-amber-400      { color: #b45309 !important; }
+.theme-light .text-sky-300        { color: #0369a1 !important; }
+.theme-light .text-sky-400        { color: #0284c7 !important; }
+.theme-light .text-sky-400\/60    { color: rgba(2,132,199,0.75) !important; }
+.theme-light .text-indigo-300     { color: #4338ca !important; }
+.theme-light .text-indigo-400     { color: #4f46e5 !important; }
+
+/* ─── LIGHT MODE — BORDER OVERRIDES ─────────────────────────────────────────*/
+.theme-light .border-white\/5     { border-color: rgba(15,23,42,0.08) !important; }
+.theme-light .border-white\/6     { border-color: rgba(15,23,42,0.09) !important; }
+.theme-light .border-white\/8     { border-color: rgba(15,23,42,0.1) !important; }
+.theme-light .border-white\/10    { border-color: rgba(15,23,42,0.12) !important; }
+.theme-light .border-white\/20    { border-color: rgba(15,23,42,0.18) !important; }
+
+/* ─── LIGHT MODE — NAVBAR ────────────────────────────────────────────────────*/
+.theme-light nav.gymstreak-nav {
+  background-color: var(--c-nav-bg) !important;
+  border-color: var(--c-border) !important;
+  box-shadow: 0 -1px 12px rgba(15,23,42,0.08);
+}
+
+/* ─── LIGHT MODE — STICKY HEADERS ────────────────────────────────────────────*/
+.theme-light [style*="#0f0f1a"] { background: var(--c-bg) !important; }
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────────────────────*/
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 99px; }
+.theme-light ::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.15); }
+
+/* ─── SAFE AREA ──────────────────────────────────────────────────────────────*/
+.safe-top    { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
